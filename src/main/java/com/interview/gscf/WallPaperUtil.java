@@ -13,30 +13,30 @@ import java.util.stream.Stream;
 
 public class WallPaperUtil {
 
-    public static final Logger LOGGER = LogManager.getLogger(WallPaperUtil.class);
+  public static final Logger LOGGER = LogManager.getLogger(WallPaperUtil.class);
 
-    public static URI loadFile(String inputFile) {
-        URL systemResource = ClassLoader.getSystemResource(inputFile);
+  public static URI loadFile(String inputFile) {
+    URL systemResource = ClassLoader.getSystemResource(inputFile);
 
-        if (systemResource == null) {
-            LOGGER.error(inputFile + " is not on the classpath!");
-            return null;
-        }
-
-        try {
-            return systemResource.toURI();
-        } catch (Exception e) {
-            LOGGER.error(e.getMessage());
-        }
-        return null;
+    if (systemResource == null) {
+      LOGGER.error(inputFile + " is not on the classpath!");
+      return null;
     }
 
-    public static <R> R test(URI uri, Function<Stream<String>, R> function) {
-        try (Stream<String> stream = Files.lines(Paths.get(uri))) {
-            return function.apply(stream);
-        } catch (IOException e) {
-            LOGGER.error(e.getLocalizedMessage(), e);
-        }
-        return null;
+    try {
+      return systemResource.toURI();
+    } catch (Exception e) {
+      LOGGER.error(e.getMessage());
     }
+    return null;
+  }
+
+  public static <R> R test(URI uri, Function<Stream<String>, R> function) {
+    try (Stream<String> stream = Files.lines(Paths.get(uri))) {
+      return function.apply(stream);
+    } catch (IOException e) {
+      LOGGER.error(e.getLocalizedMessage(), e);
+    }
+    return null;
+  }
 }
